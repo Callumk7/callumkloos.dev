@@ -1,0 +1,25 @@
+---
+import { render } from "astro:content";
+import { CaseStudyPage } from "../../components/pages/CaseStudyPage";
+import Layout from "../../layouts/Layout.astro";
+import { getProjectEntries, toProject, type ProjectEntry } from "../../lib/projects";
+
+export async function getStaticPaths() {
+	const entries = await getProjectEntries();
+	return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+	entry: ProjectEntry;
+}
+
+const { entry } = Astro.props;
+const project = toProject(entry);
+const { Content } = await render(entry);
+---
+
+<Layout title={project.title} description={project.summary}>
+	<CaseStudyPage project={project}>
+		<Content />
+	</CaseStudyPage>
+</Layout>

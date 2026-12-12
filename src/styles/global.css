@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Minimal styles for rendered Markdown in case studies. */
+@layer components {
+	.prose {
+		@apply leading-relaxed text-emerald-50/80;
+
+		& > * + * {
+			@apply mt-5;
+		}
+		& h2 {
+			@apply mt-12 text-lg font-semibold text-emerald-50;
+		}
+		& h3 {
+			@apply mt-8 font-semibold text-emerald-50;
+		}
+		& a {
+			@apply text-emerald-50 underline decoration-emerald-50/20 underline-offset-4 hover:text-emerald-300 hover:decoration-emerald-300;
+		}
+		& strong {
+			@apply font-semibold text-emerald-50;
+		}
+		& ul {
+			@apply list-disc pl-5;
+		}
+		& ol {
+			@apply list-decimal pl-5;
+		}
+		& li + li {
+			@apply mt-2;
+		}
+		& blockquote {
+			@apply border-l-2 border-emerald-50/20 pl-4 text-emerald-50/60;
+		}
+		& code {
+			@apply rounded bg-emerald-50/10 px-1 py-0.5 text-[0.9em];
+		}
+		& pre {
+			@apply overflow-x-auto rounded-md border border-emerald-50/10 p-4 text-sm;
+		}
+		& pre code {
+			@apply bg-transparent p-0;
+		}
+		& img {
+			@apply rounded-md;
+		}
+		& hr {
+			@apply border-emerald-50/10;
+		}
+	}
+}
