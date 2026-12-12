@@ -1,24 +1,39 @@
 @import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+	html {
+		@apply bg-background text-foreground antialiased;
+	}
+
+	::selection {
+		@apply bg-accent-strong text-on-accent;
+	}
+
+	:focus-visible {
+		@apply rounded-sm outline-2 outline-offset-4 outline-focus;
+	}
+}
 
 /* Minimal styles for rendered Markdown in case studies. */
 @layer components {
 	.prose {
-		@apply leading-relaxed text-emerald-50/80;
+		@apply leading-relaxed text-foreground-muted;
 
 		& > * + * {
 			@apply mt-5;
 		}
 		& h2 {
-			@apply mt-12 text-lg font-semibold text-emerald-50;
+			@apply mt-12 text-lg font-semibold text-foreground;
 		}
 		& h3 {
-			@apply mt-8 font-semibold text-emerald-50;
+			@apply mt-8 font-semibold text-foreground;
 		}
 		& a {
-			@apply text-emerald-50 underline decoration-emerald-50/20 underline-offset-4 hover:text-emerald-300 hover:decoration-emerald-300;
+			@apply text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent;
 		}
 		& strong {
-			@apply font-semibold text-emerald-50;
+			@apply font-semibold text-foreground;
 		}
 		& ul {
 			@apply list-disc pl-5;
@@ -30,13 +45,13 @@
 			@apply mt-2;
 		}
 		& blockquote {
-			@apply border-l-2 border-emerald-50/20 pl-4 text-emerald-50/60;
+			@apply border-l-2 border-border-strong pl-4 text-foreground-subtle;
 		}
 		& code {
-			@apply rounded bg-emerald-50/10 px-1 py-0.5 text-[0.9em];
+			@apply rounded bg-surface px-1 py-0.5 text-[0.9em];
 		}
 		& pre {
-			@apply overflow-x-auto rounded-md border border-emerald-50/10 p-4 text-sm;
+			@apply overflow-x-auto rounded-md border border-border p-4 text-sm;
 		}
 		& pre code {
 			@apply bg-transparent p-0;
@@ -45,7 +60,7 @@
 			@apply rounded-md;
 		}
 		& hr {
-			@apply border-emerald-50/10;
+			@apply border-border;
 		}
 	}
 }

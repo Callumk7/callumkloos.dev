@@ -18,10 +18,10 @@ uniform float u_time;  // seconds
 uniform vec2 u_mouse;  // pointer position, 0–1, origin bottom-left
 uniform float u_presence; // 0–1: eases to 0 when the pointer leaves the window
 uniform float u_px;    // device pixels per CSS pixel
+uniform vec3 u_background; // --color-background, 0–1 sRGB
+uniform vec3 u_pattern;    // --color-pattern, 0–1 sRGB
 
 out vec4 outColor;
-
-const vec3 EMERALD = vec3(0.431, 0.906, 0.718); // emerald-300
 
 float hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -117,7 +117,7 @@ export const variants = {
 			float v = 0.5 + 0.5 * fbm(q * 0.8 + vec2(u_time * 0.02, -u_time * 0.013), 4);
 			v = smoothstep(0.35, 0.95, v) * 0.4;
 			float on = step(bayer8(cell) + 0.001, v);
-			outColor = finish(EMERALD * on * 0.09);
+			outColor = finish(mix(u_background, u_pattern, on * 0.09));
 		}`,
 	},
 } satisfies Record<string, Variant>;

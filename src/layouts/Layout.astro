@@ -24,7 +24,7 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 	</head>
-	<body class="bg-black text-emerald-50 antialiased">
+	<body>
 		<Background client:idle variant="dither" />
 		<slot />
 	</body>

@@ -15,14 +15,14 @@ export function BackgroundSwitcher({
 	onChange: (value: BackgroundChoice) => void;
 }) {
 	return (
-		<div className="fixed right-4 bottom-4 z-50 flex gap-1 rounded-full border border-emerald-50/10 bg-black/70 p-1 text-xs backdrop-blur">
+		<div className="fixed right-4 bottom-4 z-50 print:hidden flex gap-1 rounded-full border border-border bg-background/70 p-1 text-xs backdrop-blur">
 			{options.map((option) => (
 				<button
 					key={option.value}
 					type="button"
 					aria-pressed={option.value === value}
 					onClick={() => onChange(option.value)}
-					className="rounded-full px-2.5 py-1 text-emerald-50/50 hover:text-emerald-50 aria-pressed:bg-emerald-50/10 aria-pressed:text-emerald-50"
+					className="rounded-full px-2.5 py-1 text-foreground-subtle hover:text-foreground aria-pressed:bg-surface aria-pressed:text-foreground"
 				>
 					{option.label}
 				</button>

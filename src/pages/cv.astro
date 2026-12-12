@@ -1,0 +1,9 @@
+---
+import { CvPage } from "../components/pages/CvPage";
+import Layout from "../layouts/Layout.astro";
+import { cv } from "../lib/cv";
+---
+
+<Layout title="CV" description={cv.profile}>
+	<CvPage />
+</Layout>

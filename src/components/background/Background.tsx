@@ -61,7 +61,7 @@ export default function Background({ variant = "dither" }: { variant?: VariantNa
 				ref={canvasRef}
 				aria-hidden="true"
 				data-ready={ready ? "" : undefined}
-				className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh w-full opacity-0 transition-opacity duration-1000 data-ready:opacity-100"
+				className="pointer-events-none fixed inset-x-0 top-0 -z-10 print:hidden h-lvh w-full opacity-0 transition-opacity duration-1000 data-ready:opacity-100"
 			/>
 			{showSwitcher && choice && <BackgroundSwitcher value={choice} onChange={select} />}
 		</>

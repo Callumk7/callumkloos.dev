@@ -16,6 +16,25 @@ const MAX_DPR = 2;
 const FRAME_INTERVAL = 1000 / 30; // the effects are slow; 30fps is plenty
 const TIME_OFFSET = 40; // start partway into the animation rather than at t=0
 
+type RGB = [number, number, number];
+
+/** Resolve a CSS colour token (e.g. --color-pattern) to 0–1 sRGB, whatever format it's written in. */
+function readColorToken(name: string, fallback: RGB): RGB {
+	const probe = document.createElement("span");
+	probe.style.display = "none";
+	probe.style.color = `var(${name})`;
+	document.body.append(probe);
+	const color = getComputedStyle(probe).color;
+	probe.remove();
+
+	const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+	if (!ctx || !color) return fallback;
+	ctx.fillStyle = color;
+	ctx.fillRect(0, 0, 1, 1);
+	const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+	return [r / 255, g / 255, b / 255];
+}
+
 /**
  * Draws a shader variant to a full-screen canvas and keeps it animated.
  * Returns null when WebGL2 isn't available, leaving the page's plain background.
@@ -35,10 +54,14 @@ export function createBackgroundRenderer(
 	const gl = maybeGl;
 
 	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+	const colors = {
+		background: readColorToken("--color-background", [0, 0, 0]),
+		pattern: readColorToken("--color-pattern", [1, 1, 1]),
+	};
 
 	let buffer: WebGLBuffer | null = null;
 	let program: WebGLProgram | null = null;
-	let uniforms: Record<"res" | "time" | "mouse" | "presence" | "px", WebGLUniformLocation | null> | null = null;
+	let uniforms: Record<"res" | "time" | "mouse" | "presence" | "px" | "background" | "pattern", WebGLUniformLocation | null> | null = null;
 	let current: BackgroundChoice = "none";
 	let ready = false;
 	let scale = 1;
@@ -105,6 +128,8 @@ export function createBackgroundRenderer(
 			mouse: gl.getUniformLocation(program, "u_mouse"),
 			presence: gl.getUniformLocation(program, "u_presence"),
 			px: gl.getUniformLocation(program, "u_px"),
+			background: gl.getUniformLocation(program, "u_background"),
+			pattern: gl.getUniformLocation(program, "u_pattern"),
 		};
 		scale = variant.scale;
 	}
@@ -127,6 +152,8 @@ export function createBackgroundRenderer(
 		gl.uniform2f(uniforms.mouse, mouse.x, mouse.y);
 		gl.uniform1f(uniforms.presence, presence);
 		gl.uniform1f(uniforms.px, px);
+		gl.uniform3f(uniforms.background, ...colors.background);
+		gl.uniform3f(uniforms.pattern, ...colors.pattern);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
 		setReady(true);
 	}

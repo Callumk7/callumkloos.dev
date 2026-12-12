@@ -1,0 +1,89 @@
+/*
+ * Colour tokens.
+ *
+ * Two layers:
+ * 1. A raw palette (--pink-*, --ink-*). These are not Tailwind utilities.
+ *    Only the semantic tokens below should refer to them.
+ * 2. Semantic tokens (--color-*). These are the only colours Tailwind knows
+ *    about, so components say what a colour is *for* (text-foreground-muted,
+ *    border-border) rather than what it looks like. To restyle the site, change
+ *    the palette or remap a token here; components don't need to change.
+ */
+
+:root {
+	/* Brand: pink. */
+	--pink-100: oklch(0.95 0.03 350);
+	--pink-200: oklch(0.89 0.07 350);
+	--pink-300: oklch(0.82 0.12 350);
+	--pink-400: oklch(0.74 0.17 352);
+	--pink-500: oklch(0.66 0.21 355);
+
+	/* Supporting hues, used sparingly (syntax highlighting). */
+	--peach-200: oklch(0.87 0.07 55);
+	--lilac-200: oklch(0.84 0.07 300);
+
+	/* Neutrals, tinted slightly towards the brand hue. */
+	--ink-50: oklch(0.97 0.008 350);
+	--ink-300: oklch(0.82 0.015 350);
+	--ink-400: oklch(0.68 0.018 350);
+	--ink-700: oklch(0.36 0.014 350);
+	--ink-800: oklch(0.26 0.012 350);
+	--ink-900: oklch(0.18 0.009 350);
+	--ink-950: oklch(0.13 0.006 350);
+}
+
+/* `static` keeps every token in the CSS output, even ones no utility uses,
+   so scripts (like the WebGL background) can read them. */
+@theme static {
+	/* Drop Tailwind's built-in palette so only the tokens below can be used. */
+	--color-*: initial;
+
+	/* Surfaces */
+	--color-background: var(--ink-950); /* the page */
+	--color-surface: var(--ink-900); /* panels, inline code, controls sitting on the page */
+
+	/* Text */
+	--color-foreground: var(--ink-50); /* headings and primary text */
+	--color-foreground-muted: var(--ink-300); /* body copy, summaries, secondary text */
+	--color-foreground-subtle: var(--ink-400); /* labels, dates, footer: text that should recede */
+
+	/* Brand */
+	--color-accent: var(--pink-300); /* hover and active states, highlights */
+	--color-accent-strong: var(--pink-400); /* when the accent needs more weight, e.g. selection */
+	--color-on-accent: var(--ink-950); /* text placed on an accent background */
+
+	/* Lines */
+	--color-border: var(--ink-800); /* dividers and outlines */
+	--color-border-strong: var(--ink-700); /* link underlines, quote rules: lines that should read */
+
+	/* Interaction */
+	--color-focus: var(--pink-300); /* keyboard focus rings */
+
+	/* Code blocks (syntax highlighting in case studies) */
+	--color-code-background: var(--ink-900); /* the block itself */
+	--color-code-foreground: var(--ink-300); /* plain code: variables, properties */
+	--color-code-comment: var(--ink-400); /* comments */
+	--color-code-punctuation: var(--ink-400); /* brackets, operators, separators */
+	--color-code-keyword: var(--pink-300); /* keywords and HTML/JSX tags */
+	--color-code-string: var(--peach-200); /* strings */
+	--color-code-constant: var(--pink-200); /* numbers, booleans, constants */
+	--color-code-function: var(--lilac-200); /* function names, attributes */
+	--color-code-type: var(--lilac-200); /* types and classes */
+
+	/* Background effect */
+	--color-pattern: var(--pink-400); /* the animated dither; drawn very dim over the page */
+}
+
+/* Printing (e.g. saving the CV as a PDF): remap the same tokens to ink on paper. */
+@media print {
+	:root {
+		--color-background: white;
+		--color-surface: oklch(0.96 0.004 350);
+		--color-foreground: oklch(0.15 0.006 350);
+		--color-foreground-muted: oklch(0.3 0.008 350);
+		--color-foreground-subtle: oklch(0.45 0.01 350);
+		--color-accent: var(--pink-500);
+		--color-border: oklch(0.88 0.006 350);
+		--color-border-strong: oklch(0.75 0.008 350);
+	}
+}

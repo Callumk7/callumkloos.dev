@@ -4,6 +4,7 @@ export const site = {
 	intro: "Developer. A few things I've worked on are below.",
 	// Swap these for your real profiles.
 	links: [
+		{ label: "CV", href: "/cv/" },
 		{ label: "GitHub", href: "https://github.com/" },
 		{ label: "LinkedIn", href: "https://www.linkedin.com/" },
 		{ label: "Email", href: "mailto:hello@callumkloos.dev" },
