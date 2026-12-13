@@ -73,7 +73,7 @@ export const cv = {
 				"Receipt Bank (now Dext) is a fast paced, high growth company using artificial intelligence to disrupt the accounting space.",
 			highlights: [
 				"Led a team of 5 developers and 2 designers",
-				"Grew product led trial conversion from 0–15%",
+				"Grew product led trial conversion from 0 - 15%",
 				"Grew adoption of automated document collection to over 60% from 0",
 				"Strongly advocated for and developed user-centric adoption and engagement metrics to inform and drive product strategy",
 			],
