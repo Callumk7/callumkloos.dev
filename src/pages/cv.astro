@@ -1,9 +1,13 @@
 ---
 import { CvPage } from "../components/pages/CvPage";
+import { TableOfContents } from "../components/TableOfContents";
 import Layout from "../layouts/Layout.astro";
-import { cv } from "../lib/cv";
+import { cv, cvSections } from "../lib/cv";
 ---
 
 <Layout title="CV" description={cv.profile}>
-	<CvPage />
+	<CvPage>
+		<!-- Named slots reach React components as props, so this lands in CvPage's `aside`. -->
+		<TableOfContents slot="aside" client:load items={[...cvSections]} />
+	</CvPage>
 </Layout>

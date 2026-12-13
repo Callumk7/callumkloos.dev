@@ -5,10 +5,18 @@ import { PageShell } from "../PageShell";
 import { CaseStudyHeader } from "../projects/CaseStudyHeader";
 import { ProjectMeta } from "../projects/ProjectMeta";
 
-/** A project's page. `children` is the rendered Markdown body. */
-export function CaseStudyPage({ project, children }: { project: Project; children: ReactNode }) {
+/** A project's page. `children` is the rendered Markdown body; `aside` is its table of contents. */
+export function CaseStudyPage({
+	project,
+	aside,
+	children,
+}: {
+	project: Project;
+	aside?: ReactNode;
+	children: ReactNode;
+}) {
 	return (
-		<PageShell>
+		<PageShell aside={aside}>
 			<BackLink />
 			<div className="mt-10">
 				<CaseStudyHeader project={project} />

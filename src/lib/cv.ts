@@ -132,3 +132,12 @@ export const cv = {
 		},
 	] satisfies SkillGroup[],
 };
+
+/** The CV's sections, in page order. Drives both the page and its table of contents. */
+export const cvSections = [
+	{ id: "experience", title: "Experience" },
+	{ id: "education", title: "Education" },
+	{ id: "skills", title: "Skills" },
+] as const;
+
+export type CvSectionId = (typeof cvSections)[number]["id"];

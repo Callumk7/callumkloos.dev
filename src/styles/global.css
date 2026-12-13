@@ -4,6 +4,11 @@
 @layer base {
 	html {
 		@apply bg-background text-foreground antialiased;
+
+		/* Glide to in-page anchors, like the CV's table of contents. */
+		@media (prefers-reduced-motion: no-preference) {
+			scroll-behavior: smooth;
+		}
 	}
 
 	::selection {
@@ -24,7 +29,7 @@
 			@apply mt-5;
 		}
 		& h2 {
-			@apply mt-12 text-lg font-semibold text-foreground;
+			@apply mt-12 scroll-mt-24 text-lg font-semibold text-foreground;
 		}
 		& h3 {
 			@apply mt-8 font-semibold text-foreground;

@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import { CaseStudyPage } from "../../components/pages/CaseStudyPage";
+import { TableOfContents } from "../../components/TableOfContents";
 import Layout from "../../layouts/Layout.astro";
 import { getProjectEntries, toProject, type ProjectEntry } from "../../lib/projects";
 
@@ -15,11 +16,17 @@ interface Props {
 
 const { entry } = Astro.props;
 const project = toProject(entry);
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+
+// The case study's "##" headings. Markdown gives each one an id from its slug.
+const sections = headings
+	.filter((heading) => heading.depth === 2)
+	.map((heading) => ({ id: heading.slug, title: heading.text }));
 ---
 
 <Layout title={project.title} description={project.summary}>
 	<CaseStudyPage project={project}>
+		{sections.length > 1 && <TableOfContents slot="aside" client:load items={sections} />}
 		<Content />
 	</CaseStudyPage>
 </Layout>
