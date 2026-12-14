@@ -5,34 +5,47 @@ export interface TocItem {
 	title: string;
 }
 
-/** A section counts as current once its top passes this fraction of the way down the viewport. */
-const ACTIVATION_LINE = 0.3;
+/** How much of a section must be on screen, in pixels, before it counts as visible. */
+const MIN_VISIBLE = 48;
 
-function findCurrent(ids: string[]): string | undefined {
-	// The last section may be too short to ever reach the line, so the bottom of the page selects it.
-	const atBottom =
-		window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-	if (atBottom) return ids.at(-1);
-
-	const line = window.innerHeight * ACTIVATION_LINE;
-	let current = ids[0];
-	for (const id of ids) {
-		const top = document.getElementById(id)?.getBoundingClientRect().top;
-		if (top !== undefined && top <= line) current = id;
-	}
-	return current;
+/**
+ * The ids of the sections that are on screen. A section runs from its target element to the next
+ * section's target or, for the last one, to the end of the element containing it. That way a
+ * Markdown heading, which is just the start of its section, works as well as a wrapping <section>.
+ */
+function findVisible(ids: string[]): string[] {
+	const targets = ids.map((id) => document.getElementById(id));
+	return ids.filter((_, i) => {
+		const target = targets[i];
+		if (!target) return false;
+		const next = targets[i + 1];
+		const top = target.getBoundingClientRect().top;
+		const bottom = next
+			? next.getBoundingClientRect().top
+			: (target.parentElement ?? target).getBoundingClientRect().bottom;
+		const onScreen = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+		// A section shorter than the minimum only has to be fully on screen.
+		return onScreen > 0 && onScreen >= Math.min(MIN_VISIBLE, bottom - top);
+	});
 }
 
-/** "On this page" links to a page's sections, highlighting the one being read. */
+function sameIds(a: string[], b: string[]) {
+	return a.length === b.length && a.every((id, i) => id === b[i]);
+}
+
+/** "On this page" links to a page's sections, highlighting every section on screen. */
 export function TableOfContents({ items }: { items: TocItem[] }) {
-	const [active, setActive] = useState<string>();
+	const [visible, setVisible] = useState<string[]>([]);
 
 	useEffect(() => {
 		const ids = items.map((item) => item.id);
 		let frame = 0;
 		const update = () => {
 			cancelAnimationFrame(frame);
-			frame = requestAnimationFrame(() => setActive(findCurrent(ids)));
+			frame = requestAnimationFrame(() => {
+				const next = findVisible(ids);
+				setVisible((current) => (sameIds(current, next) ? current : next));
+			});
 		};
 
 		update();
@@ -55,8 +68,10 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 					<li key={item.id}>
 						<a
 							href={`#${item.id}`}
-							aria-current={item.id === active ? "location" : undefined}
-							className="-ml-px block border-l border-transparent py-1.5 pl-4 text-foreground-subtle transition-colors hover:text-foreground aria-[current=location]:border-accent aria-[current=location]:text-foreground"
+							// Assistive tech gets one current section: the topmost on screen.
+							aria-current={item.id === visible[0] ? "location" : undefined}
+							data-visible={visible.includes(item.id) || undefined}
+							className="-ml-px block border-l border-transparent py-1.5 pl-4 text-foreground-subtle transition-colors hover:text-foreground data-visible:border-accent data-visible:text-foreground"
 						>
 							{item.title}
 						</a>
