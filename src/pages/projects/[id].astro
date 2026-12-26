@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import { CaseStudyPage } from "../../components/pages/CaseStudyPage";
+import { mdxComponents } from "../../components/mdx";
 import { TableOfContents } from "../../components/TableOfContents";
 import Layout from "../../layouts/Layout.astro";
 import { getProjectEntries, toProject, type ProjectEntry } from "../../lib/projects";
@@ -27,6 +28,6 @@ const sections = headings
 <Layout title={project.title} description={project.summary}>
 	<CaseStudyPage project={project}>
 		{sections.length > 1 && <TableOfContents slot="aside" client:load items={sections} />}
-		<Content />
+		<Content components={mdxComponents} />
 	</CaseStudyPage>
 </Layout>

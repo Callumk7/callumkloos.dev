@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="ui-sans-serif, system-ui, sans-serif">
+	<defs>
+		<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a8979e"/></marker>
+	</defs>
+	<rect width="1600" height="900" fill="#1d181a"/>
+	<g fill="none" stroke="#5b4d53" stroke-width="3">
+		<rect x="180" y="170" width="380" height="560" rx="40" fill="#262022"/>
+		<rect x="230" y="300" width="280" height="56" rx="10"/>
+		<rect x="230" y="390" width="280" height="56" rx="10"/>
+		<rect x="230" y="480" width="280" height="56" rx="10"/>
+		<path d="M600 450h150" stroke="#a8979e" marker-end="url(#a)"/>
+		<path d="M760 340v230a140 40 0 0 0 280 0V340" fill="#262022"/>
+		<ellipse cx="900" cy="340" rx="140" ry="40" fill="#2e2629"/>
+		<path d="M1235 480a70 70 0 0 1 40-120 90 90 0 0 1 170 10 60 60 0 0 1 10 110z" stroke-dasharray="14 12"/>
+		<path d="M1250 300l220 240" stroke="#f0a3c4" stroke-width="5"/>
+	</g>
+	<g fill="#e9dfe3" font-size="34" font-weight="600" text-anchor="middle">
+		<text x="370" y="250">Inspection</text>
+		<text x="900" y="470">IndexedDB</text>
+	</g>
+	<g fill="#a8979e" font-size="26" text-anchor="middle">
+		<text x="1360" y="610">No signal</text>
+		<text x="675" y="425" font-size="22">every change</text>
+	</g>
+	<g fill="#a8979e" font-size="22">
+		<text x="250" y="335">Location</text>
+		<text x="250" y="425">Notes</text>
+		<text x="250" y="515">Defects</text>
+	</g>
+	<rect x="230" y="610" width="280" height="64" rx="12" fill="#f0a3c4"/>
+	<text x="370" y="652" fill="#1d181a" font-size="26" font-weight="600" text-anchor="middle">Submit</text>
+</svg>

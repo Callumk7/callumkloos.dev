@@ -1,0 +1,60 @@
+---
+/**
+ * <ScrollCarousel> for case studies: the React component in components/projects, with its images
+ * prepared by Astro. Images have to go through here because Astro's image tools only run on the
+ * server, and an imported image isn't something a React island can be handed as a prop.
+ *
+ *   <ScrollCarousel
+ *     label="How a submission syncs"
+ *     slides={[
+ *       {
+ *         src: outbox, // an imported image, or a URL with `width` and `height`
+ *         alt: "…",
+ *         title: "Saving",
+ *         annotations: [{ x: 30, y: 40, text: "Each change is written to IndexedDB." }],
+ *       },
+ *     ]}
+ *   />
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import {
+	type CarouselImage,
+	type CarouselSlide,
+	ScrollCarousel,
+} from "../projects/ScrollCarousel";
+
+type AuthoredSlide = Omit<CarouselSlide, "image"> & {
+	src: ImageMetadata | string;
+	/** Needed for a URL, so pins land in the right place. Imported images know their own size. */
+	width?: number;
+	height?: number;
+};
+
+interface Props {
+	slides: AuthoredSlide[];
+	/** Names the carousel for screen readers, and is shown above it. */
+	label?: string;
+}
+
+const { slides, label } = Astro.props;
+
+const SIZES = "(min-width: 720px) 672px, 100vw";
+
+async function prepare({ src, width, height }: AuthoredSlide): Promise<CarouselImage> {
+	if (typeof src === "string") return { src, width: width ?? 16, height: height ?? 9 };
+	// SVGs scale by themselves; raster images get resized copies for different screens.
+	if (src.format === "svg") return { src: src.src, width: src.width, height: src.height };
+	const image = await getImage({ src, widths: [672, 1344], sizes: SIZES });
+	return { src: image.src, srcSet: image.srcSet.attribute, sizes: SIZES, width: src.width, height: src.height };
+}
+
+const prepared: CarouselSlide[] = await Promise.all(
+	slides.map(async (slide) => {
+		const { src: _src, width: _width, height: _height, ...rest } = slide;
+		return { ...rest, image: await prepare(slide) };
+	}),
+);
+---
+
+<ScrollCarousel client:load slides={prepared} label={label} />

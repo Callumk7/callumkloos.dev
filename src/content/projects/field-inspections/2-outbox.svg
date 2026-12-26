@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="ui-sans-serif, system-ui, sans-serif">
+	<defs>
+		<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a8979e"/></marker>
+		<marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f0a3c4"/></marker>
+	</defs>
+	<rect width="1600" height="900" fill="#1d181a"/>
+	<g fill="none" stroke="#5b4d53" stroke-width="3">
+		<rect x="170" y="300" width="340" height="70" rx="12" fill="#262022"/>
+		<rect x="170" y="390" width="340" height="70" rx="12" fill="#262022"/>
+		<rect x="170" y="480" width="340" height="70" rx="12" fill="#262022"/>
+		<rect x="680" y="360" width="320" height="180" rx="20" fill="#262022"/>
+		<rect x="1180" y="360" width="260" height="180" rx="20" fill="#262022"/>
+		<path d="M530 450h130M1020 450h140" stroke="#a8979e" marker-end="url(#a)"/>
+		<path d="M760 560c0 110 160 110 160 0" stroke="#f0a3c4" stroke-dasharray="12 10" marker-end="url(#p)"/>
+	</g>
+	<g fill="#e9dfe3" font-size="34" font-weight="600" text-anchor="middle">
+		<text x="340" y="260">Outbox</text>
+		<text x="840" y="462">Service worker</text>
+		<text x="1310" y="462">API</text>
+	</g>
+	<g fill="#a8979e" font-size="26">
+		<text x="200" y="345">Inspection 1042</text>
+		<text x="200" y="435">Inspection 1043</text>
+		<text x="200" y="525">Inspection 1044</text>
+	</g>
+	<text x="840" y="720" fill="#f0a3c4" font-size="26" text-anchor="middle">retry: 2s, 4s, 8s…</text>
+</svg>

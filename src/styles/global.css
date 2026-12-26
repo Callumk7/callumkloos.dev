@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @import "./theme.css";
 
+@theme {
+	/* A ring that ripples out from the newest pin in a scroll carousel. */
+	--animate-pin-pulse: pin-pulse 1.8s ease-out infinite;
+
+	@keyframes pin-pulse {
+		from {
+			box-shadow:
+				0 0 0 3px var(--color-background),
+				0 0 0 3px var(--color-accent);
+		}
+		to {
+			box-shadow:
+				0 0 0 3px var(--color-background),
+				0 0 0 12px transparent;
+		}
+	}
+}
+
 @layer base {
 	html {
 		@apply bg-background text-foreground antialiased;
